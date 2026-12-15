@@ -4,7 +4,7 @@
 
 All Romanian counties and locations in SQL format, with correct diacritics, based on **SIRUTA**, the official register of territorial-administrative units maintained by **INS** (the National Institute of Statistics).
 
-**Updated: 27-11-2026** · **42** counties (41 județe + București) · **13755** locations
+**Updated: 15-12-2026** · **42** counties (41 județe + București) · **13755** locations
 
 ## What it contains
 
@@ -22,7 +22,8 @@ The territorial-administrative units themselves (municipalities, towns and commu
 | `install.sql` | Table structure |
 | `data.sql` | Data, names in upper case (as published by INS) |
 | `data_corrected_character_casing.sql` | The same data, names in title case |
-| `update.sql` | Update for an existing installation (new columns and corrected names) |
+| `update.sql` | Update for an installation older than 27-11-2026 (new columns and corrected names) |
+| `update_from_27-11-2026.sql` | Update for an installation that has the data of 27-11-2026 |
 | `changelog.md` | Changes and name corrections |
 | `notes.txt` | Steps for updating the data from the INS file |
 | `tools/build.py` | Script that builds the two data files from the INS archive |
@@ -55,11 +56,11 @@ The territorial-administrative units themselves (municipalities, towns and commu
 
 1. Replace the `#__` table prefix with your own prefix (or remove it).
 2. New installation: run `install.sql`, then one of the two data files.
-3. Existing installation (data older than 27-11-2026): run `update.sql` once. It keeps your letter case (upper case or title case).
+3. Existing installation (data older than 27-11-2026): run `update.sql` once. If it has the data of 27-11-2026, run only `update_from_27-11-2026.sql`. Both keep your letter case (upper case or title case).
 
 ## Locations with the same name
 
-Inside a county, 889 locations share their name with another one (for example, Vâlcea county has 9 locations called Popești). With `uat_name` every location is unique inside its county. To show this in a list, add the name of the commune or town in brackets when it is different from the location name:
+Inside a county, 884 locations share their name with another one (for example, Vâlcea county has 9 locations called Popești). With `uat_name` every location is unique inside its county. To show this in a list, add the name of the commune or town in brackets when it is different from the location name:
 
 ```sql
 SELECT IF(location_name = uat_name, location_name, CONCAT(location_name, ' (', uat_name, ')')) AS label
@@ -85,7 +86,7 @@ It unpacks the newest archive from `source/`, reads `SIRUTA.xls` (or the `siruta
 
 https://insse.ro/cms/ro/siruta > SIRUTA SEMESTRU (select the latest one)
 
-The SIRUTA register is updated every 6 months with the legislative changes of the previous period. The data here is checked against SIRUTA S1 2026 (register last updated: 30.06.2026). Some location names are corrected compared to the INS file, see `changelog.md`.
+The SIRUTA register is updated every 6 months with the legislative changes of the previous period. The data here is checked against SIRUTA S1 2026 (register last updated: 30.06.2026). Some location names are corrected compared to the INS file. INS confirmed the location name corrections on 11.12.2026 and will publish them in January 2027, see `changelog.md`.
 
 ## License
 
@@ -99,7 +100,7 @@ Public domain, see `LICENSE`.
 
 Toate județele și localitățile din România în format SQL, cu diacritice corecte, pe baza **SIRUTA** (Sistemul Informatic al Registrului Unităților Teritorial-Administrative), registrul oficial gestionat de **INS** (Institutul Național de Statistică).
 
-**Actualizat: 27-11-2026** · **42** de județe (41 de județe + București) · **13755** de localități
+**Actualizat: 15-12-2026** · **42** de județe (41 de județe + București) · **13755** de localități
 
 ## Ce conține
 
@@ -117,7 +118,8 @@ Unitățile administrativ-teritoriale ca atare (municipiile, orașele și comune
 | `install.sql` | Structura tabelelor |
 | `data.sql` | Datele, cu denumirile scrise cu majuscule (ca în fișierul INS) |
 | `data_corrected_character_casing.sql` | Aceleași date, cu denumirile scrise cu inițială majusculă |
-| `update.sql` | Actualizare pentru o instalare existentă (coloanele noi și denumirile corectate) |
+| `update.sql` | Actualizare pentru o instalare mai veche de 27-11-2026 (coloanele noi și denumirile corectate) |
+| `update_from_27-11-2026.sql` | Actualizare pentru o instalare cu datele din 27-11-2026 |
 | `changelog.md` | Modificări și corecturi de denumiri |
 | `notes.txt` | Pașii pentru actualizarea datelor din fișierul INS |
 | `tools/build.py` | Script care generează cele două fișiere de date din arhiva INS |
@@ -150,11 +152,11 @@ Unitățile administrativ-teritoriale ca atare (municipiile, orașele și comune
 
 1. Înlocuiți prefixul `#__` al tabelelor cu prefixul propriu (sau ștergeți-l).
 2. Instalare nouă: rulați `install.sql`, apoi unul dintre cele două fișiere de date.
-3. Instalare existentă (date mai vechi de 27-11-2026): rulați `update.sql` o singură dată. Păstrează scrierea folosită (cu majuscule sau cu inițială majusculă).
+3. Instalare existentă (date mai vechi de 27-11-2026): rulați `update.sql` o singură dată. Dacă are datele din 27-11-2026, rulați doar `update_from_27-11-2026.sql`. Ambele păstrează scrierea folosită (cu majuscule sau cu inițială majusculă).
 
 ## Localități cu aceeași denumire
 
-În același județ, 889 de localități au aceeași denumire ca o altă localitate (de exemplu, în județul Vâlcea sunt 9 localități cu numele Popești). Cu `uat_name` fiecare localitate este unică în județul ei. Pentru afișare într-o listă, adăugați în paranteză denumirea comunei sau a orașului, atunci când diferă de denumirea localității:
+În același județ, 884 de localități au aceeași denumire ca o altă localitate (de exemplu, în județul Vâlcea sunt 9 localități cu numele Popești). Cu `uat_name` fiecare localitate este unică în județul ei. Pentru afișare într-o listă, adăugați în paranteză denumirea comunei sau a orașului, atunci când diferă de denumirea localității:
 
 ```sql
 SELECT IF(location_name = uat_name, location_name, CONCAT(location_name, ' (', uat_name, ')')) AS label
@@ -180,7 +182,7 @@ Scriptul dezarhivează cea mai recentă arhivă din `source/`, citește `SIRUTA.
 
 https://insse.ro/cms/ro/siruta > SIRUTA SEMESTRU (selectați cel mai recent)
 
-Registrul SIRUTA este actualizat la fiecare 6 luni, cu modificările legislative apărute în perioada anterioară. Datele de aici sunt verificate cu SIRUTA S1 2026 (ultima actualizare a registrului: 30.06.2026). Unele denumiri sunt corectate față de fișierul INS, vezi `changelog.md`.
+Registrul SIRUTA este actualizat la fiecare 6 luni, cu modificările legislative apărute în perioada anterioară. Datele de aici sunt verificate cu SIRUTA S1 2026 (ultima actualizare a registrului: 30.06.2026). Unele denumiri sunt corectate față de fișierul INS. INS a confirmat corecturile denumirilor de localități la 11.12.2026 și le va publica în ianuarie 2027, vezi `changelog.md`.
 
 ## Licență
 

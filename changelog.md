@@ -4,7 +4,88 @@ All changes to the data are listed here, newest first.
 
 The data comes from the SIRUTA register published by INS. Where a name in this database is different from the INS file, the difference is listed below, with the reason and the source that confirms it. Each location keeps its SIRUTA code, so any name can be checked against the INS file.
 
+## 15.12.2026
+
+INS answered the report of 27.11.2026 (letter no. 67114 of 11.12.2026). For each of the 67 reported names it marked the correct form, based on Legea nr. 290/2018 (M.O. nr. 1052/12.12.2018). This database now uses the form marked by INS for all of them. INS will publish the corrected SIRUTA files in January 2027.
+
+### Confirmed by INS
+
+- 42 of the 61 corrections of 27.11.2026 made in the `siruta_rez` names. They stay as they are, and are marked in `tools/corrections.csv`.
+- The 6 names where `SIR_DIACRITIC` was different from `siruta_rez`: the form used here was already the correct one.
+
+### Put back to the INS form
+
+INS did not accept these 19 corrections: the name in the INS file is the official one.
+
+| SIRUTA | County | Name since 27.11.2026 | Official name, used again |
+|---|---|---|---|
+| 4605 | ALBA | HĂNĂȘEȘTI | HANĂȘEȘTI |
+| 10024 | ARAD | CĂPÂLNAȘ | CĂPĂLNAȘ |
+| 10042 | ARAD | VIRIȘMORT | VIRISMORT |
+| 10523 | ARAD | COVĂSÂNȚ | COVĂSINȚ |
+| 18894 | ARGEȘ | LUNCA GÂRȚII | LUNCA GÂRTII |
+| 37654 | BOTOȘANI | SĂRATA-BASARAB | SARATA-BASARAB |
+| 38303 | BOTOȘANI | SĂRATA | SARATA |
+| 40866 | BRAȘOV | COMĂNA DE JOS | COMANA DE JOS |
+| 40875 | BRAȘOV | COMĂNA DE SUS | COMANA DE SUS |
+| 41685 | BRAȘOV | LUNCA CÂLNICULUI | LUNCA CALNICULUI |
+| 41961 | BRAȘOV | BĂRCUȚ | BĂRCUT |
+| 46885 | BUZĂU | CĂLDĂRUȘANCA | CĂLDĂRUȘEANCA |
+| 62271 | CONSTANȚA | SINOE | SINOIE |
+| 85305 | HARGHITA | CAȘINU NOU | CASINU NOU |
+| 115593 | MUREȘ | DELENI | DELENII |
+| 121144 | NEAMȚ | VĂRATEC | VARATEC |
+| 139964 | SĂLAJ | RĂSTOLȚU DEȘERT | RĂSTOLȚU-DEȘERT |
+| 156071 | TIMIȘ | CHARLOTTENBURG | CHARLOTENBURG |
+| 156945 | TIMIȘ | DRĂGȘINEȘTI | DRĂGSINEȘTI |
+
+Two communes had been corrected only to match their villages, so they are also back to the INS form (`uat_name`): COVĂSINȚ (10514, ARAD) and COMANA (40857, BRAȘOV). INS was not asked about the communes separately.
+
+### Files
+
+- `update_from_27-11-2026.sql`: new, for an installation that has the data of 27.11.2026.
+- `update.sql`: brings an installation older than 27.11.2026 directly to this version.
+- Inside a county, 884 locations now share their name with another one (889 before).
+
+### Still open
+
+The 47 names where Wikidata has a different form (see "Open questions" below) were not in the report of 27.11.2026, so INS has not answered about them. They are not changed: this database has the same form as the INS file.
+
+On 15.12.2026 all 13755 location names and the 3181 names of communes, towns and municipalities were compared again by SIRUTA code with Wikidata and OpenStreetMap. Every name is in at least one of the two sources. The communes, towns and municipalities could be compared practically only with Wikidata, because OpenStreetMap has almost no SIRUTA codes for them.
+
+The 47 and 24 names listed under "Open questions" below are still open. These 11 locations are added to them. They are not changed either:
+
+| SIRUTA | County | Name in the INS file | Other form | Found in |
+|---|---|---|---|---|
+| 14334 | ARGEȘ | ULITA | ULIȚA | OpenStreetMap and Wikipedia |
+| 129781 | OLT | MANDRA | MÂNDRA | OpenStreetMap and Wikipedia |
+| 11325 | ARAD | MINEAD | MÂNEAD | OpenStreetMap |
+| 22193 | BACĂU | LAPOȘ | LĂPOȘ | OpenStreetMap |
+| 79941 | GORJ | CRUȘEȚ | CRUȘET | OpenStreetMap |
+| 82902 | GORJ | VÂRȚ | VÂRT | OpenStreetMap |
+| 91508 | HUNEDOARA | ȘTEIA | STEIA | OpenStreetMap |
+| 134425 | PRAHOVA | HÂRSA | HÂRȘA | OpenStreetMap |
+| 143897 | SIBIU | ALȚINA | ALȚÂNA | OpenStreetMap |
+| 159017 | TIMIȘ | SUȘTRA | ȘUȘTRA | OpenStreetMap |
+| 51886 | CARAȘ-SEVERIN | CĂVĂRAN | CONSTANTIN DAICOVICIU | Wikidata |
+
+The same question exists for these communes and towns. The first five have the same name as a location from the list of 47. The last two are used here in the corrected form, the others in the INS form:
+
+| SIRUTA | County | Name in the INS file | Other form | Found in |
+|---|---|---|---|---|
+| 43698 | BRĂILA | RACOVIȚĂ | RACOVIȚA | Wikidata |
+| 99879 | IAȘI | ȚIGĂNĂȘI | ȚIGĂNAȘI | Wikidata |
+| 121386 | NEAMȚ | BIRA | BÂRA | Wikidata |
+| 93888 | CĂLĂRAȘI | LEHLIU-GARĂ | LEHLIU GARĂ | Wikidata |
+| 154282 | TELEORMAN | SILIȘTEA-GUMEȘTI | SILIȘTEA GUMEȘTI | Wikidata |
+| 10514 | ARAD | COVĂSINȚ | COVĂSÂNȚ | Wikidata |
+| 40857 | BRAȘOV | COMANA | COMĂNA | Wikidata |
+| 93281 | CĂLĂRAȘI | CUZA VODA | CUZA VODĂ | Wikidata |
+| 130366 | OLT | SÂRBII - MĂGURA | SÂRBII-MĂGURA | Wikidata |
+
 ## 27.11.2026
+
+**Note:** 19 of the corrections below, and the commune names COVĂSÂNȚ and COMĂNA, were put back to the INS form on 15.12.2026, see above.
 
 Checked against SIRUTA S1 2026 (register last updated by INS on 30.06.2026). The counties, the locations and the SIRUTA codes are the same as before: 42 counties and 13755 locations. No location was added, removed or moved to another county. 63 location names changed.
 
@@ -228,7 +309,7 @@ Not listed: the names where OpenStreetMap only leaves out the hyphen (42 names, 
 
 **Differences between `SIRUTA.xls` and `siruta.mdb`.** The S1 2026 archive also has the file `SIRUTA.xls`, with the same 16978 rows as the `siruta_rez` table. The codes, the counties and the parent units are identical. Only four names differ, and `SIRUTA.xls` has the correct form in all four: NĂDAB (9477; `siruta_rez`: NADAB), HĂINEALA (24392; HÂINEALA), SILIVAȘU DE CÂMPIE (34431 and the commune 34422; SILIVAIȘU DE CÂMPIE). All the other corrections listed above are needed for both files.
 
-**Reported to INS.** The corrected names and the differences between the two INS tables were sent to INS (registraturaINS@insse.ro) on 27.11.2026, with a request to confirm the official forms.
+**Reported to INS.** The corrected names and the differences between the two INS tables were sent to INS (registraturaINS@insse.ro) on 27.11.2026, with a request to confirm the official forms. The answer is in the entry of 15.12.2026.
 
 ## Applied at every update
 

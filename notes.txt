@@ -26,6 +26,10 @@ UPDATE WITH THE SCRIPT (tools/build.py)
 
 - after the update: change the date and the numbers in README.md
 
+- INS will publish its corrected files in January 2027 (see changelog.md, 15.12.2026). With that archive the script should report "already has" for the 42 rows marked "confirmed by INS"; then they can be deleted from tools/corrections.csv
+
+- do not correct again the 19 names listed in changelog.md at 15.12.2026 (for example VIRISMORT, CASINU NOU): INS answered that these are the official forms
+
 
 WHAT THE SCRIPT DOES (the same steps by hand, with Microsoft Access)
 
